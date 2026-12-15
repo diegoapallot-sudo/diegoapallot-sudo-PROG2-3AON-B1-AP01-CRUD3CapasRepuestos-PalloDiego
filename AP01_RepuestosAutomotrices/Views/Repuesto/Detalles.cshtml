@@ -1,0 +1,49 @@
+﻿@model AP01_RepuestosAutomotrices.Models.Repuesto
+
+@{
+    ViewData["Title"] = "Detalles del repuesto";
+}
+
+<div class="container mt-4">
+    <h2>Detalles del repuesto</h2>
+
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">Código</dt>
+        <dd class="col-sm-9">@Model.Codigo</dd>
+
+        <dt class="col-sm-3">Nombre</dt>
+        <dd class="col-sm-9">@Model.Nombre</dd>
+
+        <dt class="col-sm-3">Categoría</dt>
+        <dd class="col-sm-9">@Model.IdCategoria</dd>
+
+        <dt class="col-sm-3">Marca</dt>
+        <dd class="col-sm-9">@Model.Marca</dd>
+
+        <dt class="col-sm-3">Precio</dt>
+        <dd class="col-sm-9">@Model.Precio.ToString("C2")</dd>
+
+        <dt class="col-sm-3">Stock</dt>
+        <dd class="col-sm-9">@Model.Stock</dd>
+
+        <dt class="col-sm-3">Estado</dt>
+        <dd class="col-sm-9">
+            @(Model.Estado ? "Activo" : "Inactivo")
+        </dd>
+
+        <dt class="col-sm-3">Descripción</dt>
+        <dd class="col-sm-9">@Model.Descripcion</dd>
+    </dl>
+
+    <a asp-action="Editar"
+       asp-route-id="@Model.Id"
+       class="btn btn-warning">
+        Editar
+    </a>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Regresar
+    </a>
+</div>

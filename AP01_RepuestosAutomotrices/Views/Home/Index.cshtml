@@ -1,0 +1,93 @@
+﻿@model IEnumerable<AP01_RepuestosAutomotrices.Models.Repuesto>
+
+@{
+    ViewData["Title"] = "Gestión de repuestos automotrices";
+}
+
+<div class="container mt-4">
+
+    <h1 class="text-center mb-4">
+        Gestión de repuestos automotrices
+    </h1>
+
+    <div class="d-flex justify-content-between mb-3">
+        <h4>Listado de repuestos</h4>
+
+        <a asp-controller="Repuestos"
+           asp-action="Create"
+           class="btn btn-primary">
+            + Nuevo repuesto
+        </a>
+    </div>
+
+    <p>
+        <strong>Registros encontrados:</strong>
+        @(Model?.Count() ?? 0)
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Marca</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var repuesto in Model)
+                    {
+                        <tr>
+                            <td>@repuesto.Codigo</td>
+                            <td>@repuesto.Nombre</td>
+                            <td>@repuesto.NombreCategoria</td>
+                            <td>@repuesto.Marca</td>
+                            <td>@repuesto.Precio.ToString("C2")</td>
+                            <td>@repuesto.Stock</td>
+                            <td>
+                                @(repuesto.Estado ? "Activo" : "Inactivo")
+                            </td>
+                            <td>
+                                <a asp-controller="Repuestos"
+                                   asp-action="Edit"
+                                   asp-route-id="@repuesto.Id"
+                                   class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <a asp-controller="Repuestos"
+                                   asp-action="Details"
+                                   asp-route-id="@repuesto.Id"
+                                   class="btn btn-info btn-sm">
+                                    Ver
+                                </a>
+
+                                <a asp-controller="Repuestos"
+                                   asp-action="Delete"
+                                   asp-route-id="@repuesto.Id"
+                                   class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            Todavía no hay repuestos registrados.
+        </div>
+    }
+
+</div>
